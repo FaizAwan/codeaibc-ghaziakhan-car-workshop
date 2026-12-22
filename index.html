@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahman Auto Care &amp; Workshop — Karachi (Demo)</title>
+<meta name="description" content="Demo car workshop website: services, PKR prices, online booking, estimate calculator and admin panel.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17202b;background:#f4f6f9;line-height:1.55}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.top{background:#0b1220;color:#cbd5e1;font-size:13px;padding:7px 16px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.top b{color:#fbbf24}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}.logo span{color:#dc2626}
+.mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;display:grid;place-items:center;font-size:22px}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.links a{padding:8px 11px;border-radius:8px;font-weight:600;font-size:14px}.links a:hover{background:#fef2f2;color:#dc2626}
+.btn{display:inline-block;border:0;cursor:pointer;background:#dc2626;color:#fff;font-weight:800;padding:11px 20px;border-radius:10px;font-size:15px}
+.btn:hover{background:#b91c1c}.btn.alt{background:#0b1220}.btn.ghost{background:#fff;color:#17202b;border:1.5px solid #d7dee8}.btn.small{padding:7px 13px;font-size:13px}
+.hero{background:linear-gradient(90deg,rgba(5,10,20,.88) 30%,rgba(5,10,20,.25)),url("__PIC0__") center/cover;color:#fff}
+.hero-in{max-width:1180px;margin:auto;padding:74px 16px 64px}
+.badge{display:inline-block;background:#f59e0b;color:#111;font-weight:800;font-size:12px;letter-spacing:.6px;padding:5px 12px;border-radius:99px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:16px 0 12px;max-width:640px}.hero h1 em{color:#fbbf24;font-style:normal}
+.hero p{max-width:560px;color:#e2e8f0;font-size:17px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stats{max-width:1180px;margin:-34px auto 0;padding:0 16px;position:relative;z-index:2}
+.stats-in{background:#fff;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.12);display:grid;grid-template-columns:repeat(4,1fr);padding:20px;text-align:center;gap:10px}
+.stats b{font-size:26px;color:#dc2626;display:block}.stats span{font-size:13px;color:#64748b}
+section{max-width:1180px;margin:auto;padding:58px 16px 8px}
+.kicker{color:#dc2626;font-weight:900;letter-spacing:1.4px;font-size:12px;text-transform:uppercase}
+h2{font-size:clamp(26px,3.6vw,38px);margin:6px 0 8px}.sub{color:#64748b;max-width:720px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(15,23,42,.06);border:1px solid #e8edf3}
+.card h3{font-size:17px;margin-bottom:6px}.card p{color:#64748b;font-size:14px}
+.price{font-size:22px;font-weight:900;color:#dc2626;margin:10px 0 2px}.price small{font-size:12px;color:#94a3b8;font-weight:600}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tag{background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}.tag.grey{background:#f1f5f9;color:#475569}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.chip{border:1.5px solid #d7dee8;background:#fff;padding:8px 16px;border-radius:99px;font-weight:700;cursor:pointer;font-size:14px}
+.chip.on{background:#dc2626;color:#fff;border-color:#dc2626}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #d7dee8;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+label{font-size:13px;font-weight:700;display:block;margin:0 0 5px}
+.search{max-width:300px;margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(15,23,42,.07);border:1px solid #e8edf3}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid #e8edf3;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14px}
+.check input{width:auto;margin-top:3px}.check b{margin-left:auto;white-space:nowrap;color:#dc2626}
+.total{background:#0b1220;color:#fff;border-radius:14px;padding:18px;margin-top:14px}
+.total .big{font-size:30px;font-weight:900;color:#fbbf24}.total p{color:#cbd5e1;font-size:13px}
+.steps{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.step{flex:1;min-width:110px;text-align:center;padding:9px 4px;border-radius:10px;background:#eef2f7;font-size:13px;font-weight:800;color:#64748b}
+.step.on{background:#dc2626;color:#fff}.step.done{background:#dcfce7;color:#166534}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slot{border:1.5px solid #d7dee8;background:#fff;border-radius:10px;padding:10px 4px;font-weight:700;cursor:pointer;text-align:center}
+.slot.on{background:#dc2626;color:#fff;border-color:#dc2626}.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.hidden{display:none!important}.note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px 16px;font-size:14px;margin-top:16px}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:20px;text-align:center}
+.ok .ref{font-size:26px;font-weight:900;color:#166534;letter-spacing:1px}
+.team img{height:230px;width:100%;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:14px}
+.team .role{color:#dc2626;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.team ul{list-style:none;font-size:14px;color:#475569;margin-top:10px}.team li{padding:3px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.gal figure{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.08)}
+.gal img{height:190px;width:100%;object-fit:cover}.gal figcaption{padding:13px 16px}.gal b{display:block}.gal span{font-size:13px;color:#64748b}
+.stars{color:#f59e0b;letter-spacing:2px}
+.faq{background:#fff;border:1px solid #e8edf3;border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:800;padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.faq .ans{display:none;padding:0 18px 16px;color:#475569;font-size:14.5px}.faq.open .ans{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:left;vertical-align:top}
+th{color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#fef9c3;color:#854d0e}
+.pill.Confirmed{background:#dcfce7;color:#166534}.pill.Completed{background:#dbeafe;color:#1e40af}.pill.Cancelled{background:#fee2e2;color:#991b1b}.pill.InProgress{background:#ffedd5;color:#9a3412}
+.modal{position:fixed;inset:0;background:rgba(5,10,20,.65);display:none;place-items:center;z-index:100;padding:16px}
+.modal.open{display:grid}.modal-box{background:#fff;border-radius:18px;padding:26px;max-width:420px;width:100%}
+footer{background:#0b1220;color:#cbd5e1;margin-top:64px}
+.foot{max-width:1180px;margin:auto;padding:44px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+footer h4{color:#fff;margin-bottom:10px}footer p,footer li{font-size:14px}footer ul{list-style:none}footer li{padding:3px 0}
+.copy{border-top:1px solid #1e293b;text-align:center;padding:16px;font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:#0b1220;color:#fff;padding:13px 22px;border-radius:12px;font-weight:700;z-index:200;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.about img{border-radius:18px;height:100%;min-height:300px;width:100%;object-fit:cover}
+.tick{list-style:none;margin:14px 0}.tick li{padding:5px 0 5px 28px;position:relative}.tick li:before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:900}
+@media(max-width:820px){.two{grid-template-columns:1fr}.stats-in{grid-template-columns:repeat(2,1fr)}.search{margin-left:0;max-width:none;width:100%}.frow{grid-template-columns:1fr}.hero-in{padding:48px 16px}}
+</style></head><body>
+<div class="top"><span>📍 Sample address: Plot 14, Korangi Industrial Area, <b>Karachi</b></span><span>📞 <b>0300-1234567</b> (sample)</span><span>🕘 Mon–Sat 9:00 AM – 8:00 PM</span><span>⭐ 4.8 (sample reviews)</span></div>
+<header><div class="nav">
+<a class="logo" href="#top"><span class="mark">🔧</span>Rahman <span>Auto Care</span></a>
+<nav class="links"><a href="#services">Services &amp; Prices</a><a href="#estimate">Estimate</a><a href="#book">Book Service</a><a href="#team">Our Team</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<button class="btn small alt" id="adminBtn" type="button">Admin Login</button>
+</div></header>
+
+<div class="hero" id="top"><div class="hero-in">
+<span class="badge">Demo Website — Sample Data</span>
+<h1>Karachi ki gaari, <em>expert haathon</em> mein.</h1>
+<p>Complete car care under one roof — engine tuning, oil change, brakes, AC, denting &amp; painting, tyres and computer diagnostics. Transparent PKR prices, trained mechanics and online booking.</p>
+<div class="row"><a class="btn" href="#book">📅 Book a Service</a><a class="btn ghost" href="#estimate">💰 Price Estimate</a><a class="btn alt" href="tel:03001234567">📞 0300-1234567</a></div>
+</div></div>
+<div class="stats"><div class="stats-in">
+<div><b>15+</b><span>Years experience (sample)</span></div><div><b>12,000+</b><span>Cars serviced (sample)</span></div>
+<div><b>4.8★</b><span>Customer rating (sample)</span></div><div><b>30-Day</b><span>Workmanship warranty*</span></div>
+</div></div>
+
+<section id="about"><div class="two">
+<div><p class="kicker">About Us</p><h2>One workshop for every car problem</h2>
+<p class="sub">Rahman Auto Care &amp; Workshop (sample business) serves Suzuki, Toyota, Honda, KIA, Hyundai and all other brands in Karachi. Pehle estimate, phir kaam — no surprise charges.</p>
+<ul class="tick"><li>Written estimate before work starts</li><li>Genuine / OEM-quality parts with old parts returned</li><li>Free 20-point safety inspection with every service</li><li>Comfortable waiting lounge with tea &amp; Wi-Fi</li><li>Pickup &amp; drop service within 5 km (sample)</li></ul>
+<a class="btn" href="#book">Book Your Visit</a></div>
+<div class="about"><img src="__PIC1__" alt="Mechanic working on a car engine"></div>
+</div></section>
+
+<section id="services"><p class="kicker">Services &amp; Prices</p><h2>Full services list — PKR prices</h2>
+<p class="sub">All prices are <b>sample demo prices</b> in Pakistani Rupees, labour included unless stated. Final price depends on car model and parts chosen — confirmed before work.</p>
+<div class="filters" id="catFilters"></div>
+<div class="filters"><input class="search" id="svcSearch" type="search" placeholder="🔍 Search service… e.g. AC, brake, oil"></div>
+<div class="grid" id="svcGrid"></div>
+<div class="note">💡 <b>Note:</b> Parts (oil, filters, brake pads, battery, tyres) are charged separately at market rate unless a package says “parts included”. Har kaam se pehle aap ko total estimate diya jata hai.</div>
+</section>
+
+<section id="estimate"><p class="kicker">Price Calculator</p><h2>Get an instant estimate</h2>
+<p class="sub">Select your car type and the services you need. This is a sample estimate only — final quote workshop par inspection ke baad milega.</p>
+<div class="two"><div class="panel">
+<div class="field"><label for="carType">Car type</label><select id="carType">
+<option value="1">Small car — Mehran / Alto / Cultus / Wagon R</option>
+<option value="1.25" selected>Sedan — Corolla / Civic / City / Yaris</option>
+<option value="1.5">SUV / Crossover — Sportage / Tucson / Fortuner</option>
+<option value="1.15">Hatchback — Swift / Picanto / i10</option></select></div>
+<div id="estList"></div>
+<label class="check"><input type="checkbox" id="partsToggle" checked><span>Include estimated parts cost</span><b>+ parts</b></label>
+</div>
+<div class="panel"><h3>Your Estimate</h3><div id="estLines" style="margin-top:12px;font-size:14.5px"></div>
+<div class="total"><p>Estimated total (sample)</p><div class="big" id="estTotal">PKR 0</div><p id="estTime">Estimated time: —</p></div>
+<button class="btn" id="estBook" type="button" style="margin-top:16px;width:100%">Book These Services →</button>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Estimate includes 10% demo discount on labour when 3+ services are selected. GST / taxes as applicable.</p>
+</div></div></section>
+
+<section id="book"><p class="kicker">Online Booking</p><h2>Book your service in 1 minute</h2>
+<p class="sub">Service choose karein, date/time select karein, details bharein — confirmation reference foran mil jayega. Booking is demo mein sirf is browser mein save hoti hai.</p>
+<div class="two"><div class="panel">
+<div class="steps"><div class="step on" data-stepdot="1">1. Service</div><div class="step" data-stepdot="2">2. Date &amp; Time</div><div class="step" data-stepdot="3">3. Your Details</div><div class="step" data-stepdot="4">4. Confirm</div></div>
+
+<div data-step="1">
+<div class="field"><label for="bkService">Select service *</label><select id="bkService"></select></div>
+<div class="field"><label for="bkCar">Car make &amp; model *</label><input id="bkCar" placeholder="e.g. Toyota Corolla 2019"></div>
+<div class="frow"><div class="field"><label for="bkReg">Registration number</label><input id="bkReg" placeholder="e.g. ABC-123"></div>
+<div class="field"><label for="bkKm">Current mileage (km)</label><input id="bkKm" type="number" min="0" placeholder="e.g. 85000"></div></div>
+<div class="field"><label for="bkProblem">Problem / extra work (optional)</label><textarea id="bkProblem" rows="2" placeholder="e.g. AC cooling kam hai, brake se awaz aati hai…"></textarea></div>
+<button class="btn" type="button" data-next="2">Next: Date &amp; Time →</button></div>
+
+<div data-step="2" class="hidden">
+<div class="field"><label for="bkDate">Preferred date *</label><input id="bkDate" type="date"></div>
+<label>Available time slots *</label><div class="slots" id="slotGrid" style="margin:8px 0 16px"></div>
+<label class="check"><input type="checkbox" id="bkPickup"><span>Pickup &amp; drop chahiye (within 5 km, sample PKR 500)</span></label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" data-next="1">← Back</button><button class="btn" type="button" data-next="3">Next: Your Details →</button></div></div>
+
+<div data-step="3" class="hidden">
+<div class="frow"><div class="field"><label for="bkName">Full name *</label><input id="bkName" placeholder="e.g. Ahmed Raza"></div>
+<div class="field"><label for="bkPhone">Mobile / WhatsApp *</label><input id="bkPhone" placeholder="03xx-xxxxxxx" inputmode="tel"></div></div>
+<div class="field"><label for="bkAddr">Pickup address (if pickup selected)</label><input id="bkAddr" placeholder="House, street, area, Karachi"></div>
+<div class="note" id="bkSummary" style="margin:0 0 16px"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" data-next="2">← Back</button><button class="btn" type="button" id="bkConfirm">✓ Confirm Booking</button></div></div>
+
+<div data-step="4" class="hidden"><div class="ok"><div style="font-size:44px">✅</div><h3>Booking Confirmed!</h3>
+<p>Your booking reference is</p><div class="ref" id="bkRef">—</div><p id="bkDoneText" style="color:#475569;font-size:14px;margin-top:8px"></p>
+<p style="font-size:13px;color:#64748b;margin-top:8px">Sample demo: koi SMS/WhatsApp nahi bheja gaya. Real website mein confirmation message auto-send hoga.</p></div>
+<button class="btn alt" type="button" id="bkAgain" style="margin-top:16px">Book Another Service</button></div>
+</div>
+
+<div class="panel"><h3>📋 My Bookings</h3><p style="color:#64748b;font-size:13.5px;margin:6px 0 14px">Is browser se ki gayi bookings yahan dikhti hain. Cancel karne par slot free ho jata hai.</p>
+<div id="myBookings"></div>
+<div class="note">⏰ <b>Workshop timings:</b> Mon–Sat 9:00 AM – 8:00 PM · Sunday 10:00 AM – 4:00 PM (sample). Lunch break 1:30–2:30 PM.</div>
+</div></div></section>
+
+<section id="team"><p class="kicker">Our Team</p><h2>Meet our mechanics &amp; staff</h2>
+<p class="sub">Sample staff profiles — real website mein asal team ki photos, naam aur timings lagengi.</p>
+<div class="grid team">
+<article class="card"><img src="__PIC2__" alt="Senior mechanic portrait"><p class="role">Head Mechanic / Owner</p><h3>Ustad Muhammad Rahman</h3><p>Engine overhaul, tuning aur mushkil faults ke expert.</p><ul><li>🛠️ Experience: 18 years</li><li>📞 0300-1234567 (sample)</li><li>🕘 Mon–Sat, 9 AM – 8 PM</li><li>⭐ Speciality: Engine &amp; gearbox</li></ul></article>
+<article class="card"><img src="__PIC3__" alt="Auto electrician portrait"><p class="role">Auto Electrician &amp; Diagnostics</p><h3>Bilal Ahmed</h3><p>Computer scanning, wiring, ECU aur hybrid system specialist.</p><ul><li>🛠️ Experience: 10 years</li><li>📞 0301-2345678 (sample)</li><li>🕘 Mon–Sat, 10 AM – 8 PM</li><li>⭐ Speciality: Diagnostics &amp; AC electrical</li></ul></article>
+<article class="card"><img src="__PIC4__" alt="Mechanic portrait"><p class="role">Senior Mechanic</p><h3>Usman Tariq</h3><p>Brakes, suspension, clutch aur general service ke mahir.</p><ul><li>🛠️ Experience: 8 years</li><li>📞 0302-3456789 (sample)</li><li>🕘 Mon–Sun, 9 AM – 6 PM</li><li>⭐ Speciality: Brakes &amp; suspension</li></ul></article>
+<article class="card"><img src="__PIC5__" alt="Service advisor portrait"><p class="role">Service Advisor / Front Desk</p><h3>Ayesha Khan</h3><p>Booking, estimate, billing aur customer updates ki zimmedar.</p><ul><li>🛠️ Experience: 5 years</li><li>📞 0303-4567890 (sample)</li><li>🕘 Mon–Sat, 9 AM – 6 PM</li><li>⭐ Speciality: Estimates &amp; customer care</li></ul></article>
+</div></section>
+
+<section id="gallery"><p class="kicker">Gallery</p><h2>Inside our workshop</h2><p class="sub">Har photo apne kaam ke saath — lift, tyres, detailing, AC, painting aur waiting lounge.</p>
+<div class="gal">
+<figure><img src="__PIC6__" alt="Car on hydraulic lift"><figcaption><b>Hydraulic Lift Inspection</b><span>Neeche se complete check — leaks, suspension, exhaust.</span></figcaption></figure>
+<figure><img src="__PIC7__" alt="Tyre fitting"><figcaption><b>Tyre Fitting &amp; Balancing</b><span>New tyres, puncture repair, wheel balancing.</span></figcaption></figure>
+<figure><img src="__PIC8__" alt="Car detailing polish"><figcaption><b>Detailing &amp; Polish</b><span>Machine polish, wax aur interior deep cleaning.</span></figcaption></figure>
+<figure><img src="__PIC9__" alt="Customer waiting lounge"><figcaption><b>Customer Waiting Lounge</b><span>AC lounge, chai aur Wi-Fi — gaari bante hue araam karein.</span></figcaption></figure>
+<figure><img src="__PIC10__" alt="Car AC service"><figcaption><b>AC Service &amp; Gas Refill</b><span>Cooling check, gas top-up, compressor repair.</span></figcaption></figure>
+<figure><img src="__PIC11__" alt="Denting and painting"><figcaption><b>Denting &amp; Painting</b><span>Paint booth mein factory-finish colour matching.</span></figcaption></figure>
+<figure><img src="__PIC12__" alt="Engine oil change"><figcaption><b>Oil Change</b><span>Engine oil + filter, 30 minute mein ready.</span></figcaption></figure>
+<figure><img src="__PIC13__" alt="Brake service"><figcaption><b>Brake Service</b><span>Disc, pads aur brake oil — safety pehle.</span></figcaption></figure>
+<figure><img src="__PIC14__" alt="Car battery replacement"><figcaption><b>Battery Replacement</b><span>Free battery health test, warranty wali batteries.</span></figcaption></figure>
+<figure><img src="__PIC15__" alt="Computer diagnostics"><figcaption><b>Computer Diagnostics</b><span>Check-engine light ki asal wajah, scanner report ke saath.</span></figcaption></figure>
+</div></section>
+
+<section id="reviews"><p class="kicker">Testimonials</p><h2>Customers kya kehte hain <small style="font-size:14px;color:#94a3b8">(sample reviews)</small></h2><div class="grid" style="margin-top:18px">
+<article class="card"><div class="stars">★★★★★</div><p style="margin:8px 0">“Corolla ki tuning aur brake ka kaam ek hi din mein ho gaya. Pehle estimate diya, bill bhi utna hi aaya.”</p><b>Ahmed Raza</b><p>Gulshan-e-Iqbal, Karachi</p></article>
+<article class="card"><div class="stars">★★★★★</div><p style="margin:8px 0">“AC cooling bilkul khatam thi, gas aur service ke baad thanda ho gaya. Waiting lounge bhi saaf suthra hai.”</p><b>Fatima Noor</b><p>North Nazimabad, Karachi</p></article>
+<article class="card"><div class="stars">★★★★☆</div><p style="margin:8px 0">“Denting painting ka colour match zabardast tha. Do din lage lekin kaam factory jaisa hua.”</p><b>Hassan Sheikh</b><p>Korangi, Karachi</p></article>
+</div></section>
+
+<section id="faq"><p class="kicker">FAQ</p><h2>Aksar poochay janay walay sawal</h2><div style="margin-top:18px" id="faqList"></div></section>
+
+<section id="contact"><p class="kicker">Contact &amp; Hours</p><h2>Visit karein ya call karein</h2>
+<div class="two" style="margin-top:18px"><div class="panel"><h3>Rahman Auto Care &amp; Workshop</h3>
+<ul class="tick"><li>📍 Plot 14, Korangi Industrial Area, Karachi (sample address)</li>
+<li>📞 0300-1234567 · WhatsApp: 0300-1234567 (sample)</li>
+<li>✉️ info@rahmanautocare.example (sample)</li>
+<li>🚗 Landmark: Main Korangi Road, near Brooks Chowrangi (sample)</li></ul>
+<a class="btn" href="tel:03001234567">📞 Call Now</a> <a class="btn ghost" href="#book">Book Online</a></div>
+<div class="panel"><h3>Opening Hours (sample)</h3><table>
+<tr><td>Monday – Thursday</td><td><b>9:00 AM – 8:00 PM</b></td></tr>
+<tr><td>Friday</td><td><b>9:00 AM – 12:30 PM, 3:00 – 8:00 PM</b></td></tr>
+<tr><td>Saturday</td><td><b>9:00 AM – 8:00 PM</b></td></tr>
+<tr><td>Sunday</td><td><b>10:00 AM – 4:00 PM</b></td></tr>
+<tr><td>Emergency / breakdown</td><td><b>Call karein — tow help (sample)</b></td></tr></table></div></div>
+<div class="note">🧪 <b>Demo note:</b> Yeh ek demo website hai. Business name, address, phone, staff, prices aur reviews sab <b>sample data</b> hain. Bookings sirf is browser ke localStorage mein save hoti hain — real website ke liye backend/database, SMS/WhatsApp confirmation aur online payment lagana hoga. Data refresh par rehta hai, lekin doosre phone/computer par nahi dikhega.</div>
+</section>
+
+<section id="adminPanel" class="hidden"><p class="kicker">Admin Panel</p><h2>Workshop Admin</h2>
+<div class="stats-in" style="margin:16px 0;box-shadow:none;border:1px solid #e8edf3">
+<div><b id="adTotal">0</b><span>Total bookings</span></div><div><b id="adToday">0</b><span>Today's bookings</span></div>
+<div><b id="adPending">0</b><span>Pending</span></div><div><b id="adRevenue">PKR 0</b><span>Est. revenue (completed)</span></div></div>
+<div class="panel" style="overflow-x:auto"><h3>All Bookings</h3><table><thead><tr><th>Ref</th><th>Customer</th><th>Service / Car</th><th>Date &amp; Time</th><th>Est. Price</th><th>Status</th></tr></thead><tbody id="adBookings"></tbody></table></div>
+<div class="two" style="margin-top:20px"><div class="panel"><h3>Add New Service</h3>
+<div class="field" style="margin-top:12px"><label for="nsName">Service name</label><input id="nsName" placeholder="e.g. Headlight Restoration"></div>
+<div class="frow"><div class="field"><label for="nsPrice">Price (PKR)</label><input id="nsPrice" type="number" min="0" placeholder="2500"></div>
+<div class="field"><label for="nsCat">Category</label><select id="nsCat"><option>General</option><option>Engine</option><option>AC &amp; Electrical</option><option>Body &amp; Paint</option><option>Tyres &amp; Brakes</option></select></div></div>
+<div class="field"><label for="nsDesc">Description</label><input id="nsDesc" placeholder="Short description"></div>
+<button class="btn" type="button" id="nsAdd">+ Add Service</button></div>
+<div class="panel"><h3>Manage Services</h3><div id="adServices" style="margin-top:10px"></div>
+<hr style="border:0;border-top:1px solid #eef2f7;margin:18px 0">
+<button class="btn ghost" type="button" id="adReset">↺ Reset Demo Data</button>
+<button class="btn alt" type="button" id="adLogout">Logout</button></div></div>
+</section>
+
+<footer><div class="foot">
+<div><h4>🔧 Rahman Auto Care</h4><p>Sample demo car workshop website for Karachi, Pakistan. Real business details yahan aayengi.</p></div>
+<div><h4>Popular Services</h4><ul><li>Oil Change &amp; Tuning</li><li>AC Service</li><li>Denting &amp; Painting</li><li>Computer Diagnostics</li></ul></div>
+<div><h4>Quick Links</h4><ul><li><a href="#services">Services &amp; Prices</a></li><li><a href="#book">Book Service</a></li><li><a href="#estimate">Price Estimate</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Contact (sample)</h4><ul><li>📍 Korangi Industrial Area, Karachi</li><li>📞 0300-1234567</li><li>🕘 Mon–Sat 9 AM – 8 PM</li></ul></div>
+</div><div class="copy">© 2026 Rahman Auto Care &amp; Workshop — Demo website, sample data only. Admin demo login: admin / admin123</div></footer>
+
+<div class="modal" id="loginModal"><div class="modal-box"><h3 style="margin-bottom:6px">🔐 Admin Login</h3>
+<p style="color:#64748b;font-size:13.5px;margin-bottom:16px">Demo login — Username: <b>admin</b> · Password: <b>admin123</b></p>
+<div class="field"><label for="liUser">Username</label><input id="liUser" autocomplete="username"></div>
+<div class="field"><label for="liPass">Password</label><input id="liPass" type="password" autocomplete="current-password"></div>
+<div style="display:flex;gap:10px"><button class="btn" type="button" id="liGo" style="flex:1">Login</button><button class="btn ghost" type="button" id="liClose">Cancel</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="pics4.js"></script><script src="pics5.js"></script><script src="pics6.js"></script><script src="pics7.js"></script><script src="pics8.js"></script><script src="pics9.js"></script><script src="pics10.js"></script><script src="pics11.js"></script><script src="pics12.js"></script><script src="pics13.js"></script><script src="pics14.js"></script><script src="pics15.js"></script><script>(function(){var P=window.__P||[];document.querySelectorAll("img").forEach(function(im){var m=/^__PIC(\d+)__$/.exec(im.getAttribute("src")||"");if(m)im.src=P[+m[1]];});document.querySelectorAll("style").forEach(function(st){st.textContent=st.textContent.replace(/__PIC(\d+)__/g,function(_,n){return P[+n];});});document.querySelectorAll("[style]").forEach(function(el){var v=el.getAttribute("style");if(v&&v.indexOf("__PIC")>-1)el.setAttribute("style",v.replace(/__PIC(\d+)__/g,function(_,n){return P[+n];}));});})();</script><script>
+"use strict";
+if(window.Element&&!Element.prototype.scrollIntoView){Element.prototype.scrollIntoView=function(){}}
+var DEFAULT_SERVICES=[
+{id:"oil",name:"Engine Oil Change",cat:"Engine",price:1500,parts:6500,time:"30 min",desc:"Engine oil + oil filter change, fluid top-up aur 20-point check. Oil ki qeemat alag (grade par depend)."},
+{id:"tuning",name:"Engine Tuning (EFI)",cat:"Engine",price:4500,parts:2500,time:"2 hours",desc:"Throttle body cleaning, plugs check, injector cleaning aur computer tuning."},
+{id:"general",name:"Complete General Service",cat:"General",price:8000,parts:9000,time:"4 hours",desc:"Oil, filters, tuning, brake check, suspension check — full package."},
+{id:"brakes",name:"Brake Service",cat:"Tyres & Brakes",price:3000,parts:6500,time:"1.5 hours",desc:"Brake pads/disc check ya change, brake oil aur hand-brake adjustment."},
+{id:"ac",name:"AC Service & Gas Refill",cat:"AC & Electrical",price:5500,parts:3000,time:"2 hours",desc:"AC cooling check, gas refill, condenser cleaning aur leak test."},
+{id:"dent",name:"Denting & Painting (per panel)",cat:"Body & Paint",price:9000,parts:4000,time:"2 days",desc:"Ek panel ki denting + paint booth painting, colour matching ke saath."},
+{id:"tyre",name:"Tyre Change / Balancing (per tyre)",cat:"Tyres & Brakes",price:800,parts:0,time:"20 min",desc:"Tyre fitting, wheel balancing aur puncture repair. New tyre ki qeemat alag."},
+{id:"battery",name:"Battery Check & Replacement",cat:"AC & Electrical",price:500,parts:18500,time:"20 min",desc:"Free health test; new battery warranty ke saath (qeemat size par depend)."},
+{id:"diag",name:"Computer Diagnostics / Scanning",cat:"AC & Electrical",price:2500,parts:0,time:"45 min",desc:"Check-engine light aur tamam fault codes ki scanner report."},
+{id:"suspension",name:"Suspension & Shock Absorbers",cat:"General",price:6000,parts:14000,time:"3 hours",desc:"Shocks, bush, ball joint aur steering check / replacement."},
+{id:"clutch",name:"Clutch Plate Replacement",cat:"Engine",price:12000,parts:22000,time:"1 day",desc:"Clutch plate, pressure plate aur bearing change (manual cars)."},
+{id:"detail",name:"Car Detailing & Polish",cat:"Body & Paint",price:10000,parts:1500,time:"5 hours",desc:"Machine polish, wax, interior shampoo aur engine bay cleaning."},
+{id:"wash",name:"Full Car Wash & Vacuum",cat:"General",price:1200,parts:0,time:"45 min",desc:"Foam wash, interior vacuum, dashboard polish aur tyre shine."},
+{id:"alignment",name:"Wheel Alignment",cat:"Tyres & Brakes",price:2000,parts:0,time:"40 min",desc:"Computerized 3D alignment — tyre ki life aur steering seedha."}
+];
+var FAQS=[
+["Booking ke baghair aa sakte hain?","Ji haan, walk-in bhi hota hai, lekin online booking se aap ka time slot pakka ho jata hai aur intezaar kam hota hai."],
+["Estimate pehle milta hai ya baad mein?","Hamesha pehle. Gaari check karke written estimate diya jata hai; aap ki manzoori ke baghair koi extra kaam nahi hota."],
+["Parts aap dete hain ya hum layein?","Dono options hain. Hum genuine/OEM-quality parts market rate par dete hain aur purane parts wapas karte hain. Aap apne parts bhi la sakte hain, sirf labour lagegi."],
+["Kaam ki warranty hai?","Sample policy: labour par 30 din ki workmanship warranty. Parts par manufacturer ki warranty lagu hoti hai."],
+["Payment kese kar sakte hain?","Cash, bank transfer aur mobile wallet (sample). Bade kaam (engine/denting) par 50% advance liya jata hai."],
+["Pickup & drop service hai?","Ji, workshop se 5 km ke andar sample PKR 500 mein pickup & drop available hai. Booking ke waqt select karein."],
+["Sunday ko workshop khula hai?","Sample timings: Sunday 10 AM – 4 PM sirf general service aur oil change ke liye."],
+["Gaari kitni dair mein ready hogi?","Oil change 30 minute, general service 3–4 ghante, denting/painting 2–3 din. Booking confirmation par time bata diya jata hai."]];
+var SLOTS=["09:00 AM","10:00 AM","11:00 AM","12:00 PM","02:30 PM","03:30 PM","04:30 PM","05:30 PM","06:30 PM"];
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var services=load("cw_services",null); if(!services||!services.length){services=DEFAULT_SERVICES.slice();save("cw_services",services)}
+var bookings=load("cw_bookings",null);
+if(!bookings){var t=new Date(),iso=t.toISOString().slice(0,10);
+bookings=[{ref:"RAC-1001",name:"Sample: Ahmed Raza",phone:"0300-1111111",service:"Engine Oil Change",price:1500,car:"Toyota Corolla 2019",reg:"ABC-123",date:iso,time:"10:00 AM",status:"Confirmed",sample:true},
+{ref:"RAC-1002",name:"Sample: Fatima Noor",phone:"0301-2222222",service:"AC Service & Gas Refill",price:5500,car:"Suzuki Cultus 2021",reg:"XYZ-456",date:iso,time:"12:00 PM",status:"Pending",sample:true},
+{ref:"RAC-1003",name:"Sample: Hassan Sheikh",phone:"0302-3333333",service:"Brake Service",price:3000,car:"Honda City 2018",reg:"DEF-789",date:iso,time:"09:00 AM",status:"Completed",sample:true}];
+save("cw_bookings",bookings)}
+var state={cat:"All",slot:"",admin:false,estPicked:{}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pkr(n){return "PKR "+Math.round(n).toLocaleString("en-PK")}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function svcById(id){for(var i=0;i<services.length;i++)if(services[i].id===id)return services[i];return null}
+
+function renderCats(){var cats=["All"];services.forEach(function(s){if(cats.indexOf(s.cat)<0)cats.push(s.cat)});
+$("catFilters").innerHTML=cats.map(function(c){return '<button type="button" class="chip'+(state.cat===c?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+"</button>"}).join("")}
+function renderServices(){var q=($("svcSearch").value||"").toLowerCase();
+var list=services.filter(function(s){return (state.cat==="All"||s.cat===state.cat)&&(s.name+" "+s.desc+" "+s.cat).toLowerCase().indexOf(q)>=0});
+$("svcGrid").innerHTML=list.length?list.map(function(s){return '<article class="card"><span class="tag">'+esc(s.cat)+'</span><h3 style="margin-top:10px">'+esc(s.name)+'</h3><p>'+esc(s.desc)+'</p><div class="price">'+pkr(s.price)+' <small>labour · sample</small></div><div class="meta"><span class="tag grey">⏱ '+esc(s.time)+'</span>'+(s.parts?'<span class="tag grey">Parts ~'+pkr(s.parts)+"</span>":'<span class="tag grey">No parts needed</span>')+'</div><button type="button" class="btn small" data-book="'+esc(s.id)+'">Book This Service</button></article>'}).join("")
+:'<p style="color:#64748b">Koi service nahi mili — search change karke dekhein.</p>';
+$("bkService").innerHTML=services.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+" — "+pkr(s.price)+"</option>"}).join("")}
+function renderEstimate(){$("estList").innerHTML=services.map(function(s){
+return '<label class="check"><input type="checkbox" data-est="'+esc(s.id)+'"'+(state.estPicked[s.id]?" checked":"")+'><span>'+esc(s.name)+'<br><small style="color:#94a3b8">⏱ '+esc(s.time)+(s.parts?" · parts ~"+pkr(s.parts):"")+'</small></span><b>'+pkr(s.price)+"</b></label>"}).join("");calcEstimate()}
+function calcEstimate(){var mult=parseFloat($("carType").value)||1,parts=$("partsToggle").checked,lab=0,prt=0,n=0,lines=[];
+services.forEach(function(s){if(state.estPicked[s.id]){n++;var l=s.price*mult;lab+=l;if(parts)prt+=s.parts*mult;
+lines.push("<div style='display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e8edf3'><span>"+esc(s.name)+"</span><b>"+pkr(l+(parts?s.parts*mult:0))+"</b></div>")}});
+var disc=n>=3?lab*0.10:0,total=lab+prt-disc;
+if(disc)lines.push("<div style='display:flex;justify-content:space-between;padding:5px 0;color:#16a34a'><span>10% labour discount (3+ services)</span><b>−"+pkr(disc)+"</b></div>");
+$("estLines").innerHTML=lines.length?lines.join(""):'<p style="color:#94a3b8">Left side se services select karein, estimate yahan ban jayega.</p>';
+$("estTotal").textContent=pkr(total);
+$("estTime").textContent=n?("Services: "+n+" · Car type rate applied · Final quote inspection ke baad"):"Estimated time: —"}
+function renderSlots(){var d=$("bkDate").value;
+var taken=bookings.filter(function(b){return b.date===d&&b.status!=="Cancelled"}).map(function(b){return b.time});
+$("slotGrid").innerHTML=SLOTS.map(function(s){var dis=taken.indexOf(s)>=0;
+return '<button type="button" class="slot'+(state.slot===s?" on":"")+'" data-slot="'+s+'"'+(dis?" disabled":"")+">"+s+(dis?" ✕":"")+"</button>"}).join("")}
+function showStep(n){document.querySelectorAll("[data-step]").forEach(function(el){el.classList.toggle("hidden",+el.getAttribute("data-step")!==n)});
+document.querySelectorAll("[data-stepdot]").forEach(function(el){var d=+el.getAttribute("data-stepdot");
+el.classList.toggle("on",d===n);el.classList.toggle("done",d<n)});
+if(n===3){var s=svcById($("bkService").value);
+$("bkSummary").innerHTML="🧾 <b>Summary:</b> "+esc(s?s.name:"")+" ("+(s?pkr(s.price):"")+" labour) · "+esc($("bkCar").value)+" · "+esc($("bkDate").value)+" at "+esc(state.slot)+($("bkPickup").checked?" · Pickup & drop (+PKR 500 sample)":"")}}
+function renderMy(){var mine=bookings.filter(function(b){return !b.sample});
+$("myBookings").innerHTML=mine.length?mine.slice().reverse().map(function(b){
+return '<div style="border:1.5px solid #e8edf3;border-radius:12px;padding:14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+esc(b.ref)+'</b><span class="pill '+esc(b.status.replace(/\s/g,""))+'">'+esc(b.status)+'</span></div><div style="font-size:14px;color:#475569;margin-top:4px">'+esc(b.service)+" · "+esc(b.car)+"<br>📅 "+esc(b.date)+" · ⏰ "+esc(b.time)+" · "+pkr(b.price)+" labour</div>"+
+(b.status!=="Cancelled"&&b.status!=="Completed"?'<button type="button" class="btn small ghost" data-cancel="'+esc(b.ref)+'" style="margin-top:9px">Cancel Booking</button>':"")+"</div>"}).join("")
+:'<p style="color:#94a3b8;font-size:14px">Abhi koi booking nahi. Upar form se pehli booking karein 👈</p>'}
+function renderFaq(){$("faqList").innerHTML=FAQS.map(function(f,i){
+return '<div class="faq"><button type="button" data-faq="'+i+'"><span>'+esc(f[0])+'</span><span>＋</span></button><div class="ans">'+esc(f[1])+"</div></div>"}).join("")}
+function renderAdmin(){if(!state.admin)return;var today=new Date().toISOString().slice(0,10);
+$("adTotal").textContent=bookings.length;
+$("adToday").textContent=bookings.filter(function(b){return b.date===today}).length;
+$("adPending").textContent=bookings.filter(function(b){return b.status==="Pending"}).length;
+$("adRevenue").textContent=pkr(bookings.filter(function(b){return b.status==="Completed"}).reduce(function(a,b){return a+(+b.price||0)},0));
+$("adBookings").innerHTML=bookings.slice().reverse().map(function(b){
+return "<tr><td><b>"+esc(b.ref)+"</b></td><td>"+esc(b.name)+"<br><small>"+esc(b.phone)+"</small></td><td>"+esc(b.service)+"<br><small>"+esc(b.car)+(b.reg?" · "+esc(b.reg):"")+"</small></td><td>"+esc(b.date)+"<br>"+esc(b.time)+"</td><td>"+pkr(b.price)+'</td><td><select data-status="'+esc(b.ref)+'" style="width:auto;padding:6px">'+
+["Pending","Confirmed","In Progress","Completed","Cancelled"].map(function(st){return '<option'+(b.status===st?" selected":"")+">"+st+"</option>"}).join("")+"</select></td></tr>"}).join("")
+||'<tr><td colspan="6">No bookings yet.</td></tr>';
+$("adServices").innerHTML=services.map(function(s){
+return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eef2f7;font-size:14px"><span>'+esc(s.name)+"<br><small style='color:#94a3b8'>"+esc(s.cat)+" · "+pkr(s.price)+'</small></span><button type="button" class="btn small ghost" data-del-svc="'+esc(s.id)+'">Delete</button></div>'}).join("")}
+function refresh(){renderCats();renderServices();renderEstimate();renderSlots();renderMy();renderAdmin()}
+
+document.addEventListener("click",function(e){var t=e.target;
+var cat=t.closest("[data-cat]");if(cat){state.cat=cat.getAttribute("data-cat");renderCats();renderServices();return}
+var bk=t.closest("[data-book]");if(bk){$("bkService").value=bk.getAttribute("data-book");showStep(1);
+document.getElementById("book").scrollIntoView({behavior:"smooth"});toast("Service select ho gayi — ab date/time choose karein");return}
+var nx=t.closest("[data-next]");if(nx){var n=+nx.getAttribute("data-next");
+if(n===2&&!$("bkCar").value.trim()){toast("⚠️ Car make & model likhein");$("bkCar").focus();return}
+if(n===3){if(!$("bkDate").value){toast("⚠️ Date select karein");return}
+if(!state.slot){toast("⚠️ Time slot select karein");return}}
+showStep(n);return}
+var sl=t.closest("[data-slot]");if(sl&&!sl.disabled){state.slot=sl.getAttribute("data-slot");renderSlots();return}
+var fq=t.closest("[data-faq]");if(fq){fq.parentElement.classList.toggle("open");return}
+var cx=t.closest("[data-cancel]");if(cx){var ref=cx.getAttribute("data-cancel");
+bookings.forEach(function(b){if(b.ref===ref)b.status="Cancelled"});save("cw_bookings",bookings);
+renderMy();renderSlots();renderAdmin();toast("Booking "+ref+" cancel ho gayi");return}
+var del=t.closest("[data-del-svc]");if(del){var id=del.getAttribute("data-del-svc");
+services=services.filter(function(s){return s.id!==id});save("cw_services",services);refresh();toast("Service delete ho gayi");return}});
+document.addEventListener("change",function(e){var t=e.target;
+if(t.hasAttribute("data-est")){state.estPicked[t.getAttribute("data-est")]=t.checked;calcEstimate()}
+if(t.id==="carType"||t.id==="partsToggle")calcEstimate();
+if(t.id==="bkDate"){state.slot="";renderSlots()}
+if(t.hasAttribute("data-status")){var ref=t.getAttribute("data-status");
+bookings.forEach(function(b){if(b.ref===ref)b.status=t.value});save("cw_bookings",bookings);
+renderMy();renderSlots();renderAdmin();toast(ref+" status: "+t.value)}});
+$("svcSearch").addEventListener("input",renderServices);
+$("estBook").addEventListener("click",function(){var first=services.filter(function(s){return state.estPicked[s.id]})[0];
+if(first)$("bkService").value=first.id;showStep(1);
+document.getElementById("book").scrollIntoView({behavior:"smooth"});
+toast(first?"Estimate wali service booking mein select ho gayi":"Pehle services select karein")});
+$("bkConfirm").addEventListener("click",function(){
+var name=$("bkName").value.trim(),phone=$("bkPhone").value.trim();
+if(name.length<3){toast("⚠️ Apna naam likhein");$("bkName").focus();return}
+if(phone.replace(/\D/g,"").length<10){toast("⚠️ Sahi mobile number likhein (03xx-xxxxxxx)");$("bkPhone").focus();return}
+var s=svcById($("bkService").value);
+var ref="RAC-"+Math.floor(1000+Math.random()*9000);
+bookings.push({ref:ref,name:name,phone:phone,service:s?s.name:"Service",price:s?s.price:0,
+car:$("bkCar").value.trim(),reg:$("bkReg").value.trim(),km:$("bkKm").value,problem:$("bkProblem").value.trim(),
+date:$("bkDate").value,time:state.slot,pickup:$("bkPickup").checked,address:$("bkAddr").value.trim(),status:"Pending"});
+save("cw_bookings",bookings);
+$("bkRef").textContent=ref;
+$("bkDoneText").textContent=(s?s.name:"")+" · "+$("bkCar").value.trim()+" · "+$("bkDate").value+" at "+state.slot+" · "+name+" ("+phone+")";
+showStep(4);renderMy();renderSlots();renderAdmin();toast("✅ Booking confirm: "+ref)});
+$("bkAgain").addEventListener("click",function(){state.slot="";showStep(1);renderSlots()});
+$("adminBtn").addEventListener("click",function(){
+if(state.admin){document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});return}
+$("loginModal").classList.add("open")});
+$("liClose").addEventListener("click",function(){$("loginModal").classList.remove("open")});
+function doLogin(){if($("liUser").value.trim()==="admin"&&$("liPass").value==="admin123"){
+state.admin=true;$("loginModal").classList.remove("open");$("adminPanel").classList.remove("hidden");
+$("adminBtn").textContent="Admin Panel";renderAdmin();
+document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});toast("✅ Welcome, Admin")}
+else toast("❌ Ghalat username/password — demo: admin / admin123")}
+$("liGo").addEventListener("click",doLogin);
+$("liPass").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin()});
+$("adLogout").addEventListener("click",function(){state.admin=false;$("adminPanel").classList.add("hidden");
+$("adminBtn").textContent="Admin Login";toast("Logout ho gaya")});
+$("nsAdd").addEventListener("click",function(){var n=$("nsName").value.trim(),p=parseFloat($("nsPrice").value);
+if(!n||!(p>=0)){toast("⚠️ Service name aur price likhein");return}
+services.push({id:"svc"+Date.now(),name:n,cat:$("nsCat").value,price:p,parts:0,time:"—",desc:$("nsDesc").value.trim()||"Workshop service."});
+save("cw_services",services);$("nsName").value="";$("nsPrice").value="";$("nsDesc").value="";refresh();toast("✅ Service add ho gayi: "+n)});
+$("adReset").addEventListener("click",function(){localStorage.removeItem("cw_services");localStorage.removeItem("cw_bookings");
+services=DEFAULT_SERVICES.slice();save("cw_services",services);bookings=[];save("cw_bookings",bookings);
+state.estPicked={};refresh();toast("↺ Demo data reset ho gaya")});
+(function init(){var d=new Date();d.setDate(d.getDate()+1);
+$("bkDate").min=new Date().toISOString().slice(0,10);$("bkDate").value=d.toISOString().slice(0,10);
+renderFaq();refresh();showStep(1)})();
+</script></body></html>
